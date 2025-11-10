@@ -117,7 +117,8 @@ return {
 				"c",
 				"cpp",
 				"fish",
-        "latex"
+        "latex",
+        "tsx"
 			},
 			highlight = {
 				enable = true,
