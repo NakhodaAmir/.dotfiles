@@ -48,6 +48,13 @@ return {
 				ts_ls = {},
 				ruff = {},
 				clangd = {
+					-- Required to fix the UTF-8 offset encoding bug with the new vim.lsp API
+					cmd = {
+						"clangd",
+						"--background-index",
+						"--clang-tidy",
+						"--offset-encoding=utf-8",
+					},
 					on_attach = function(client, bufnr)
 						client.server_capabilities.signatureHelpProvider = false
 						require("nvchad.configs.lspconfig").on_attach(client, bufnr)
@@ -74,12 +81,14 @@ return {
 						},
 					},
 				},
-        tailwindcss = {},
+				tailwindcss = {},
 			}
 
 			for name, opts in pairs(servers) do
-				vim.lsp.enable(name)
+				-- 1. Configure the server FIRST
 				vim.lsp.config(name, opts)
+				-- 2. ENABLE the server AFTER the options are applied
+				vim.lsp.enable(name)
 			end
 
 			vim.diagnostic.config({
@@ -93,8 +102,8 @@ return {
 
 	{
 		"nvim-treesitter/nvim-treesitter",
-   dependencies = {"OXY2DEV/markview.nvim"},
-    lazy = false,
+		dependencies = { "OXY2DEV/markview.nvim" },
+		lazy = false,
 		build = ":TSUpdate", -- Automatically update parsers
 		event = { "BufReadPost", "BufNewFile" },
 		opts = {
@@ -117,8 +126,8 @@ return {
 				"c",
 				"cpp",
 				"fish",
-        "latex",
-        "tsx"
+				"latex",
+				"tsx",
 			},
 			highlight = {
 				enable = true,
