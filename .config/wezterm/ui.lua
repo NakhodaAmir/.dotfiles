@@ -15,6 +15,8 @@ config.window_padding = {
 	bottom = "0.5cell",
 }
 
+
+
 config.initial_cols = 170
 config.initial_rows = 47
 
