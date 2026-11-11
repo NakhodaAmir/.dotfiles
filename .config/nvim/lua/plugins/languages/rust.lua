@@ -101,11 +101,35 @@ return {
 
 	{
 		"mrcjkb/rustaceanvim",
-		version = "^6", -- Recommended
-		lazy = false, -- This plugin is already lazy
+		version = "^9",
+		lazy = false,
 		ft = "rust",
 		keys = {
-			{ "<Leader>dt", "<cmd>lua vim.cmd('RustLsp testables')<CR>", desc = "Debug Rust Testables", ft = "rust" },
+			{
+				"<Leader>dt",
+				"<cmd>RustLsp testables<CR>",
+				desc = "Debug Rust Testables",
+				mode = "n", -- Normal mode only
+				ft = "rust",
+			},
+			{
+				"K",
+				function()
+					vim.cmd.RustLsp({ "hover", "actions" })
+				end,
+				desc = "Rust Hover Actions",
+				mode = "n", -- Normal mode only
+				ft = "rust",
+			},
+			{
+				"<leader>a",
+				function()
+					vim.cmd.RustLsp("codeAction")
+				end,
+				desc = "Rust Code Action",
+				mode = "n", -- Normal mode only
+				ft = "rust",
+			},
 		},
 		config = function()
 			vim.lsp.inlay_hint.enable(true)

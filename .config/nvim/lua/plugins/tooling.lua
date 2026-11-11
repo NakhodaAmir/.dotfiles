@@ -102,8 +102,8 @@ return {
 
 	{
 		"nvim-treesitter/nvim-treesitter",
-		dependencies = { "OXY2DEV/markview.nvim" },
 		lazy = false,
+		dependencies = { "OXY2DEV/markview.nvim" },
 		build = ":TSUpdate", -- Automatically update parsers
 		event = { "BufReadPost", "BufNewFile" },
 		opts = {
@@ -118,9 +118,9 @@ return {
 				"html",
 				"css",
 				"rust",
+				"javascript",
 				"markdown",
 				"markdown_inline",
-				"javascript",
 				"typescript",
 				"python",
 				"c",
