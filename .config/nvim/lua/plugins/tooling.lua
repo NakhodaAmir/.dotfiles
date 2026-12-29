@@ -1,7 +1,6 @@
 return {
 	{
 		"stevearc/conform.nvim",
-		lazy = false,
 		event = "BufWritePre", -- uncomment for format on save
 		opts = {
 			formatters_by_ft = {
@@ -15,7 +14,6 @@ return {
 
 	{
 		"mfussenegger/nvim-lint",
-		lazy = false,
 		event = { "BufReadPre", "BufNewFile" },
 		config = function()
 			require("lint").linters_by_ft = {
@@ -105,7 +103,6 @@ return {
 		lazy = false,
 		dependencies = { "OXY2DEV/markview.nvim" },
 		build = ":TSUpdate", -- Automatically update parsers
-		event = { "BufReadPost", "BufNewFile" },
 		opts = {
 			ensure_installed = {
 				"lua",
