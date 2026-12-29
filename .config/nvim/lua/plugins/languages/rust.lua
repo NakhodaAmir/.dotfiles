@@ -84,12 +84,13 @@ return {
 		},
 		config = function()
 			require("crates").setup({
-				completion = {
-					cmp = {
-						enabled = true,
-					},
-				},
-				popup = {
+        lsp = {
+          enabled = true,
+          actions = true,
+          completion = true,
+          hover = true,
+        },
+        popup = {
 					autofocus = true,
 				},
 			})
