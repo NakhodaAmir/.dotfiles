@@ -8,7 +8,6 @@ return {
 			vim.api.nvim_set_hl(0, "DiagnosticInfo", { fg = "#c3e88d" })
 			vim.api.nvim_set_hl(0, "DiagnosticHint", { fg = "#c792ea" })
 		end,
-		lazy = false,
 		event = "VeryLazy", -- Or `LspAttach`
 		priority = 1000, -- needs to be loaded in first
 		opts = {
