@@ -9,7 +9,7 @@ opt.shellcmdflag = "-c"
 opt.shellredir = ">%s 2>&1"
 opt.shellpipe = "2>&1 | tee %s"
 
-opt.fileformat = "unix"
+opt.fileformats = {"unix", "dos"}
 
 local g = vim.g
 

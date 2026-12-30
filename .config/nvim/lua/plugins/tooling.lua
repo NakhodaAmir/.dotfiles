@@ -97,14 +97,18 @@ return {
 			})
 		end,
 	},
-
 	{
 		"nvim-treesitter/nvim-treesitter",
 		lazy = false,
 		dependencies = { "OXY2DEV/markview.nvim" },
-		build = ":TSUpdate", -- Automatically update parsers
-		opts = {
-			ensure_installed = {
+		branch = "main",
+		build = ":TSUpdate",
+		config = function()
+			local ts = require("nvim-treesitter")
+
+			ts.setup()
+
+			ts.install({
 				"lua",
 				"vim",
 				"vimdoc",
@@ -125,26 +129,18 @@ return {
 				"fish",
 				"latex",
 				"tsx",
-			},
-			highlight = {
-				enable = true,
-				additional_vim_regex_highlighting = false,
-			},
-			indent = {
-				enable = true, -- Enable auto-indentation
-			},
-			incremental_selection = {
-				enable = true,
-				keymaps = {
-					init_selection = "gnn",
-					node_incremental = "grn",
-					scope_incremental = "grc",
-					node_decremental = "grm",
-				},
-			},
-		},
-	},
+			})
 
+			-- Enable Treesitter highlighting and indentation for supported filetypes
+			vim.api.nvim_create_autocmd("FileType", {
+				callback = function(args)
+					if pcall(vim.treesitter.start, args.buf) then
+						vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+					end
+				end,
+			})
+		end,
+	},
 	{
 		"aaronik/treewalker.nvim",
 		keys = {
